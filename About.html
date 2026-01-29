@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S Standard Certificate of Live Birth</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-purple: #8e44ad;
+            --primary-pink: #d63af9;
+            --text-white: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.7);
+            --form-bg: rgba(60, 40, 80, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Background image simulation */
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%), url('https://images.unsplash.com/photo-1519689680058-324335c77eba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-white);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--form-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Header */
+        header {
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+            padding: 15px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        h1 span {
+            background-color: var(--primary-purple);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background-color: #e0e0e0;
+            display: flex;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 10px 15px;
+            color: #555;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary-purple);
+            color: white;
+        }
+
+        /* Form Layout */
+        form {
+            padding: 200px;
+        }
+        .columns-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .col-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .col-right {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Sections */
+        .section-title {
+            background: linear-gradient(90deg, transparent, var(--primary-purple), transparent);
+            text-align: center;
+            padding: 8px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* Inputs */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            color: var(--primary-pink);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            text-shadow: 0px 0px 3px rgba(0,0,0,0.8);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--input-bg);
+            color: #333;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        input[type="file"] {
+            background-color: var(--input-bg);
+            border-radius: 20px;
+            width: 100%;
+            padding: 5px;
+        }
+
+        ::placeholder {
+            color: #777;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: var(--input-bg);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #333;
+            font-size: 0.85rem;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .checkbox-grid label {
+            color: white;
+            text-shadow: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+        }
+
+        /* Buttons */
+        .btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .btn-submit {
+            background-color: #6a1b9a;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #8e24aa;
+        }
+
+        .btn-clear {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .columns-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>U.S Standard Certificate of <span>Live Birth</span></h1>
+    </header>
+    
+    <div class="nav-bar">
+        <a href="#" class="nav-item active">Home</a>
+        <a href="#" class="nav-item">Information of Administrative Use</a>
+        <a href="#" class="nav-item">Information for Medical and Health Purposes Only</a>
+        <a href="#" class="nav-item">Mother Details</a>
+        <a href="#" class="nav-item">Medical and Health Information</a>
+    </div>
+
+    <form>
+        <div class="columns-wrapper">
+            
+            <div class="col-left">
+                
+                <div class="section-title">Child's Details</div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" placeholder="Michel">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Suffix</label>
+                        <input type="text" placeholder="Chy">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Time of Birth</label>
+                    <input type="text" placeholder="23:00">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth (M/D/Y)</label>
+                        <input type="date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Facility Name (If not institution, give street and number)</label>
+                    <input type="text" placeholder="Enter Facility Name here">
+                </div>
+
+                <div class="form-group">
+                    <label>City, Town, or Location of Birth</label>
+                    <input type="text" placeholder="City, Town, Road...">
+                </div>
+
+                <div class="form-group">
+                    <label>Country of Birth</label>
+                    <select>
+                        <option>Select Country</option>
+                        <option>USA</option>
+                        <option>Bangladesh</option>
+                    </select>
+                </div>
+
+                <br>
+                
+                <div class="section-title">Father's Details</div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" placeholder="Michel">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Suffix</label>
+                        <input type="text" placeholder="Chy">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Date of Birth (M/D/Y)</label>
+                        <input type="date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Birthplace (State, Territory, or Foreign Country)</label>
+                    <input type="text" placeholder="Enter State, Territory, or Foreign Country name here">
+                </div>
+
+                <br>
+
+                <div class="section-title">Certifier Details</div>
+                
+                <div class="form-group">
+                    <label>Certifier Name</label>
+                    <input type="text" placeholder="John">
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox"> MD</label>
+                        <label><input type="checkbox"> DO</label>
+                        <label><input type="checkbox"> Hospital Admin</label>
+                        <label><input type="checkbox"> CNM/CM</label>
+                        <label><input type="checkbox"> OTHER MIDWIFE</label>
+                        <label><input type="checkbox"> OTHER (Specify)</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Date Certified (M/D/Y)</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Filed by Registrar (M/D/Y)</label>
+                        <input type="date">
+                    </div>
+                </div>
+                
+                 <div class="form-group">
+                    <label>Telephone</label>
+                    <input type="text" placeholder="+123456578">
+                </div>
+                
+                 <div class="form-group">
+                    <label>Referred Hospital</label>
+                    <input type="text" placeholder="Apollo Hospital, US">
+                </div>
+
+            </div>
+
+            <div class="col-right">
+                
+                <div class="section-title">Mother's Details</div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" placeholder="Michel">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Suffix</label>
+                        <input type="text" placeholder="Chy">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Birthplace (State, Territory, or Foreign Country)</label>
+                    <input type="text" placeholder="Enter State, Territory, or Foreign Country name here">
+                </div>
+
+                <div class="form-group">
+                    <label>Residence of Mother-State</label>
+                    <input type="text" placeholder="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" placeholder="Bangladesh">
+                </div>
+
+                <div class="form-group">
+                    <label>City, Town, or Location</label>
+                    <input type="text" placeholder="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Street and Number</label>
+                    <input type="text" placeholder="">
+                </div>
+                
+                <div class="form-group">
+                    <label>Apartment No.</label>
+                    <input type="text" placeholder="">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Zip Code</label>
+                        <input type="text" placeholder="112233">
+                    </div>
+                    <div class="form-group">
+                        <label>Inside City Limits?</label>
+                        <div class="radio-group">
+                            <input type="radio" name="limits" id="yes" checked> <label for="yes" style="color: #333; margin:0; text-shadow:none;">Yes</label>
+                            <input type="radio" name="limits" id="no"> <label for="no" style="color: #333; margin:0; text-shadow:none;">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Report File</label>
+                    <input type="file">
+                </div>
+                
+                <div style="height: 100px;"></div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" class="btn btn-submit">Submit Form</button>
+            <button type="button" class="btn btn-clear">Clear</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

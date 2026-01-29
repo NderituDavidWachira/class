@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Massai tour</title>
+        <style>
+            *{
+                margin: 0px;
+                padding: 0px;
+                box-sizing: border-box;
+            }
+            img{
+                height: 40px;
+            }
+            body{
+                background-image: url('Masaai-Mara.jpg');
+                background-size: cover;
+                width: 100%;
+                height: 100vh;
+            }
+            header{
+                padding: 10px 20px;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            nav ul{
+                display: flex;
+                gap: 20px;
+                cursor: pointer;
+            }
+            nav ul li{
+                list-style: none;
+                font-size: 20px;
+            }
+            nav ul li a{
+                text-decoration: none;
+            }
+            section{
+                position: relative;
+                display: flex;
+                justify-content: center;
+                width: 100%;
+                height: 70vh;
+                align-items: center;
+                text-align: center;
+            }
+            .overlay{
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                background: rgba(0, 0, 0, 0.6);
+            }
+            h1{
+                color: white;
+                font-size: 40px;
+                font-weight: bold;
+            }
+            p{
+                color: white;
+                font-size: 20px;
+            }
+
+
+        </style>
+    </head>
+    <body>
+        <main class="overlay">
+        <header>
+            <div>
+                <img src="Masaai.jpeg" alt="">
+            </div>
+            <div>
+                <nav>
+                    <ul>
+                        <li> <a href="#home">Home</a></li>
+                        <li> <a href="#service">About</a></li>
+                        <li> <a href="#home">Service</a></li>
+                        <li> <a href="#home">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section>
+            <div>
+            <h1>Discover Kenya's Hidden Wonders</h1>
+            <p>Experience breathtaking safaris, rich culture, and unforgettable adventures</p>
+            <button>Explore Tours</button>
+            <button>Plan Your Trip</button>
+            </div>
+        </section>
+        </main>
+    </body>
+</html>
